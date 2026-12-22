@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ЖК «Салкин» — дом, в котором летом прохладно</title>
+<meta name="description" content="Пятиэтажный дом с резными решётками, глубокими лоджиями и арыком во дворе. Выбор квартиры на фасаде, планировки и расчёт рассрочки.">
+<meta name="robots" content="noindex"><meta name="theme-color" content="#10241f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2310241f'/%3E%3Cpath d='M16 5l4 7 7 4-7 4-4 7-4-7-7-4 7-4z' fill='none' stroke='%23e9b07a' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geologica:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/day.webp" media="(min-width:761px)"><link rel="stylesheet" href="site.css">
+</head>
+<body>
+<header class="top"><a class="logo" href="#top"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3l4.600 8.400L29 16l-8.400 4.600L16 29l-4.600-8.400L3 16l8.400-4.600z"/></svg>Салкин</a>
+<nav aria-label="Разделы"><a href="#shade">Прохлада</a><a href="#flats">Квартиры</a><a href="#pay">Рассрочка</a></nav><a class="top-cta" href="#ask">На&nbsp;просмотр</a></header>
+<main>
+<section class="hero" id="top">
+  <div class="sky" aria-hidden="true">
+    <picture><source media="(max-width:760px)" srcset="img/day-m.webp"><img src="img/day.webp" alt="" id="l-day"></picture>
+    <picture><source media="(max-width:760px)" srcset="img/dusk-m.webp"><img src="img/dusk.webp" alt="" id="l-dusk"></picture>
+    <picture><source media="(max-width:760px)" srcset="img/night-m.webp"><img src="img/night.webp" alt="" id="l-night"></picture>
+  </div>
+  <div class="hero-text"><h1>Дом, в&nbsp;котором летом прохладно</h1><p>«Салкин» по-узбекски значит «прохладный». Решётки, глубокие лоджии и&nbsp;вода во&nbsp;дворе держат тень весь день.</p><a class="btn" href="#flats">Выбрать квартиру</a></div>
+  <div class="clock"><div class="clock-row"><output id="time" for="hour">13:00</output><p id="note" aria-live="polite"></p></div>
+    <label class="sr" for="hour">Время суток</label><input type="range" id="hour" min="7" max="23" step="0.25" value="13"><div class="ticks" aria-hidden="true"><span>утро</span><span>полдень</span><span>закат</span><span>ночь</span></div></div>
+</section>
+
+<section class="shade" id="shade">
+  <h2>Тень спроектирована вместе с&nbsp;домом</h2>
+  <div class="s1"><figure><img src="img/panjara.webp" alt="Терракотовые решётки на лоджиях" loading="lazy" width="590" height="560"></figure><div><h3>Панджара на&nbsp;каждой лоджии</h3><p>Резная решётка пропускает воздух и&nbsp;рассеивает прямое солнце. Створки сдвигаются: утром открыли, в&nbsp;полдень закрыли.</p></div></div>
+  <div class="s2"><div><h3>Полтора метра до&nbsp;стекла</h3><p>Окна утоплены в&nbsp;глубину лоджии. Высокое летнее солнце до&nbsp;них не&nbsp;достаёт, низкое зимнее заходит в&nbsp;комнату.</p></div><figure><img src="img/loggia.webp" alt="Глубокие лоджии и тень деревьев на фасаде" loading="lazy" width="700" height="680"></figure></div>
+  <figure class="wide"><img src="img/aryk.webp" alt="Арык и чинары во дворе" loading="lazy" width="1140" height="636"><figcaption><h3>Арык и&nbsp;чинары во&nbsp;дворе</h3><p>Вода идёт вдоль всей аллеи. Машины остаются снаружи, двор целиком пеший.</p></figcaption></figure>
+</section>
+
+<section class="flats" id="flats">
+  <div class="flats-head"><h2>Выберите лоджию на&nbsp;фасаде</h2>
+  <div class="filters"><div role="group" aria-label="Комнаты" id="rooms"><button type="button" data-r="0" aria-pressed="true">Все</button><button type="button" data-r="1" aria-pressed="false">1&nbsp;комната</button><button type="button" data-r="2" aria-pressed="false">2&nbsp;комнаты</button><button type="button" data-r="3" aria-pressed="false">3&nbsp;комнаты</button></div>
+  <label>до <b id="maxv"></b><input type="range" id="max" min="700" max="1900" step="50" value="1900"></label></div></div>
+  <div class="pick"><div class="face"><img src="img/facade.webp" alt="Фасад дома с лоджиями" width="1580" height="1120" loading="lazy"><svg id="face" viewBox="0 0 1580 1120" preserveAspectRatio="xMaxYMin slice" role="group" aria-label="Квартиры на фасаде"></svg></div>
+  <article class="flat" id="flat" aria-live="polite"></article></div>
+  <p class="empty" id="count"></p>
+</section>
+
+<section class="pay" id="pay"><div><h2>Рассрочка без банка</h2><p class="lead" id="payfor"></p>
+  <label>Первый взнос <b id="pv"></b><input type="range" id="p" min="20" max="80" step="5" value="30"></label>
+  <label>Срок <b id="mv"></b><input type="range" id="m" min="6" max="36" step="3" value="24"></label></div>
+  <div class="sum"><span>В месяц</span><strong id="month"></strong><dl><div><dt>Первый взнос</dt><dd id="first"></dd></div><div><dt>Остаток</dt><dd id="rest"></dd></div><div><dt>Цена квартиры</dt><dd id="price"></dd></div></dl></div>
+</section>
+
+<section class="ask" id="ask"><img src="img/night.webp" alt="" loading="lazy"><form id="form" novalidate><h2>Приходите посмотреть в&nbsp;полдень</h2><p>В&nbsp;самую жару разница видна лучше всего.</p>
+  <label>Имя<input name="name" autocomplete="off" required></label><label>Телефон<input name="phone" type="tel" inputmode="tel" autocomplete="off" placeholder="+998" required></label>
+  <label>Когда удобно<select name="when"><option>Сегодня в 13:00</option><option>Завтра в 13:00</option><option>В субботу в 13:00</option></select></label>
+  <p class="err" id="err" role="alert"></p><button class="btn" type="submit">Собрать заявку</button><output class="done" id="done"></output></form></section>
+</main>
+<footer><b>Салкин</b><p>Проект-концепция: дом, квартиры и&nbsp;цены вымышлены, продажи не&nbsp;ведутся. Заявки никуда не&nbsp;отправляются.</p><a href="#top">Наверх</a></footer>
+<script src="site.js"></script>
+</body></html>
