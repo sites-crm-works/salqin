@@ -65,8 +65,13 @@ const pano=(()=>{ const cv=panoCv,gl=cv.getContext('webgl',{antialias:false,powe
    gl_FragColor=vec4(mix(texture2D(a,u).rgb,texture2D(b,u).rgb,k),1.);}`)); gl.linkProgram(P); gl.useProgram(P);
   gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW); const L=gl.getAttribLocation(P,'p'); gl.enableVertexAttribArray(L); gl.vertexAttribPointer(L,2,gl.FLOAT,false,0,0);
   const U=n=>gl.getUniformLocation(P,n), uf=U('f'),ur=U('r'),um=U('m'); gl.uniform1i(U('a'),0); gl.uniform1i(U('b'),1);
-  const load=async(s,q)=>{const r=await fetch(`pano/${s}${q}.webp`); if(!r.ok)throw 0; const im=await createImageBitmap(await r.blob()), o=T[s]; gl.activeTexture(gl.TEXTURE2);gl.bindTexture(gl.TEXTURE_2D,o.t);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,im);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.REPEAT);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);im.close();o.ok=1;dirty=true;kick()};
-  const tex=s=>{ if(!T[s]){T[s]={ok:0,t:gl.createTexture()}; load(s,'-m').then(()=>big&&load(s,'')).catch(()=>setTimeout(()=>{if(!T[s].ok)delete T[s];kick()},1500))} return T[s] };
+  /* картинка уходит в видеокарту полосами, по одной за кадр: без рывка */
+  let line=Promise.resolve();
+  const load=(s,q)=>line=line.catch(()=>{}).then(async()=>{const r=await fetch(`pano/${s}${q}.webp`); if(!r.ok)throw 0; const im=await createImageBitmap(await r.blob()), t=gl.createTexture(), o=T[s], w=im.width,h=im.height,H=128;
+    const bind=()=>{gl.activeTexture(gl.TEXTURE2);gl.bindTexture(gl.TEXTURE_2D,t)}; bind(); gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,w,h,0,gl.RGBA,gl.UNSIGNED_BYTE,null); for(const[k,v]of[[gl.TEXTURE_WRAP_S,gl.REPEAT],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE],[gl.TEXTURE_MIN_FILTER,gl.LINEAR]])gl.texParameteri(gl.TEXTURE_2D,k,v);
+    for(let y=0;y<h;y+=H){const p=await createImageBitmap(im,0,y,w,H); bind(); gl.texSubImage2D(gl.TEXTURE_2D,0,0,y,gl.RGBA,gl.UNSIGNED_BYTE,p); p.close(); await new Promise(f=>setTimeout(f,12))}
+    im.close(); const old=o.t; o.t=t; o.ok=1; old&&gl.deleteTexture(old); dirty=true; kick()});
+  const tex=s=>{ if(!T[s]){T[s]={ok:0,t:null}; load(s,'-m').then(()=>big&&load(s,'')).catch(()=>setTimeout(()=>{if(!T[s].ok)delete T[s];kick()},1500))} return T[s] };
   cv.addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY];goal=null;vy=vp=0;cv.setPointerCapture(e.pointerId)});
   cv.addEventListener('pointermove',e=>{if(!drag)return; const k=1.6/cv.clientHeight; vy=-(e.clientX-drag[0])*k; vp=(e.clientY-drag[1])*k; yaw+=vy; pitch=clamp(pitch+vp,-.7,.7); drag=[e.clientX,e.clientY]; dirty=true; kick()});
   for(const n of['pointerup','pointercancel'])cv.addEventListener(n,()=>{drag=null;kick()});
